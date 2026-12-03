@@ -19,7 +19,13 @@ builder.Services.AddSingleton<IClientErrorFactory, ResultWrapperClientErrorFacto
 builder.Services.AddOpenApi();
 builder.Services.AddOdontoCare(builder.Configuration);
 
+builder.Services.AddCors(o => o.AddPolicy("front", p =>
+    p.WithOrigins("http://localhost:5173", "http://127.0.0.1:5173")
+     .AllowAnyHeader()
+     .AllowAnyMethod()));   
+
 var app = builder.Build();
+app.UseCors("front");
 app.UseMiddleware<ExceptionMiddleware>();
 app.UseStatusCodePages(async context =>
 {
