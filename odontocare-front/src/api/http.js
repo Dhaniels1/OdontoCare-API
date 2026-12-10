@@ -3,7 +3,7 @@ import { useAuthStore } from '../stores/auth'
 import { useToastStore } from '../stores/toast'
 import router from '../router'
 
-const http = axios.create({ baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5240' })
+const http = axios.create({ baseURL: import.meta.env.VITE_API_URL || '' })
 
 http.interceptors.request.use(config => {
   const { token } = useAuthStore()

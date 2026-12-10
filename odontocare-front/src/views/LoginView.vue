@@ -16,7 +16,7 @@ async function entrar() {
   try {
     await auth.login(identificador.value, senha.value)
     toast.sucesso(`Bem-vindo(a), ${auth.usuario.nome}!`)
-    router.push('/pacientes')
+    router.push('/')
   } catch { /* o erro já aparece no toast (interceptor) */ }
   finally { enviando.value = false }
 }

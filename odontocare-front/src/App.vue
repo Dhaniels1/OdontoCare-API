@@ -15,10 +15,14 @@ function sair() {
 </script>
 
 <template>
-  <nav v-if="auth.logado" class="navbar navbar-dark bg-primary px-3">
+  <nav v-if="auth.logado" class="navbar navbar-dark bg-primary px-3 flex-wrap">
     <span class="navbar-brand">OdontoCare</span>
     <div class="d-flex align-items-center gap-3 text-white">
+      <router-link to="/" class="text-white">Dashboard</router-link>
       <router-link to="/pacientes" class="text-white">Pacientes</router-link>
+      <router-link to="/consultas" class="text-white">Consultas</router-link>
+      <router-link to="/agenda" class="text-white">Agenda</router-link>
+      <router-link to="/procedimentos" class="text-white">Procedimentos</router-link>
       <small>{{ auth.usuario?.nome }} ({{ auth.perfil }})</small>
       <button class="btn btn-sm btn-light" @click="sair">Sair</button>
     </div>

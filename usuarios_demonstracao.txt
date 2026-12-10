@@ -1,0 +1,18 @@
+ADMINISTRADOR
+admin               senha: (a que voce criou no criar_admin)
+mariana.adm         senha: Odonto@Demo2026
+rafael.adm          senha: Odonto@Demo2026
+
+DENTISTA
+helena.dentista     senha: Odonto@Demo2026
+carlos.dentista     senha: Odonto@Demo2026
+beatriz.dentista    senha: Odonto@Demo2026
+lucas.dentista      senha: Odonto@Demo2026
+camila.dentista     senha: Odonto@Demo2026
+andre.dentista      senha: Odonto@Demo2026
+
+SECRETARIA
+patricia.secretaria senha: Odonto@Demo2026
+juliana.secretaria  senha: Odonto@Demo2026
+fernanda.secretaria senha: Odonto@Demo2026
+renata.secretaria   senha: Odonto@Demo2026
