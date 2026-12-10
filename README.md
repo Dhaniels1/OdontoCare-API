@@ -66,7 +66,7 @@ O PHP não acessa mais o banco. Ele só monta a tela e chama a API; quem decide 
 | Autenticação | **JWT Bearer** (`Microsoft.AspNetCore.Authentication.JwtBearer`) |
 | Hash de senha | **PBKDF2-SHA256** com salt individual por usuário |
 | Cache | `IMemoryCache` (cache em memória da própria API) |
-| Contrato da API | OpenAPI (`Microsoft.AspNetCore.OpenApi`), JSON em `/openapi/v1.json` |
+| Contrato da API | OpenAPI (`Microsoft.AspNetCore.OpenApi`), JSON em `/openapi/v1.json`, e tela **Swagger UI** (`Swashbuckle.AspNetCore.SwaggerUI`) em `/swagger` |
 | Integração contínua | GitHub Actions (compila, confere fronteiras entre camadas e executa regressões de concorrência do cache) |
 
 **Aplicativo cliente**
@@ -234,7 +234,7 @@ dotnet run --no-build --no-launch-profile --project OdontoCare.API --urls http:/
 
 Deixe o terminal aberto: é nele que aparecem os logs, inclusive os do cache. A chave do JWT é gerada na hora; se você reiniciar a API com outra chave, os tokens antigos deixam de valer e é preciso fazer login de novo.
 
-O contrato OpenAPI fica em http://127.0.0.1:5240/openapi/v1.json (apenas em ambiente `Development`). Não há Swagger UI embutida.
+O contrato OpenAPI fica em http://127.0.0.1:5240/openapi/v1.json e a tela do Swagger UI em http://127.0.0.1:5240/swagger (ambos apenas em ambiente `Development`). Para testar rotas protegidas no Swagger: execute `POST /api/auth/login` com `identificador` e `senha`, copie o `token` da resposta, clique em **Authorize** e cole só o token (sem a palavra Bearer).
 
 ### 6.3 Configurações disponíveis
 
@@ -612,7 +612,7 @@ docker compose up -d --build
 docker compose --profile setup run --rm --build setup
 ```
 
-O preparador cria um `.env` e pede a senha inicial. Login: `admin`. Cliente em http://127.0.0.1:58084/login.php e OpenAPI em http://127.0.0.1:5244/openapi/v1.json. O banco só é inicializado na primeira criação do volume.
+O preparador cria um `.env` e pede a senha inicial. Login: `admin`. Cliente em http://127.0.0.1:58084/login.php e OpenAPI em http://127.0.0.1:5244/openapi/v1.json e Swagger UI em http://127.0.0.1:5244/swagger. O banco só é inicializado na primeira criação do volume.
 
 Para consultar e parar sem apagar os dados:
 
@@ -653,7 +653,7 @@ Qualquer configuração específica está descrita nas seções 5, 6 e 7. Nenhum
 
 - O pacote é para execução acadêmica local; não há implantação externa nem teste de carga.
 - A execução via Docker está preparada, mas ainda não foi homologada.
-- Não há Swagger UI; só o contrato OpenAPI em JSON.
+- O Swagger UI e o contrato OpenAPI só ficam disponíveis em ambiente `Development`.
 - O cache é local a uma instância da API. A invalidação concorrente tem testes de regressão; múltiplas instâncias e escritas externas ao servidor exigem outra estratégia.
 
 ## 17. Divisão de responsabilidades

@@ -1,0 +1,10 @@
+// No OdontoCare.API/Program.cs
+
+// 1) ANTES de "var app = builder.Build();" adicione:
+builder.Services.AddCors(o => o.AddPolicy("front", p =>
+    p.WithOrigins("http://localhost:5173", "http://127.0.0.1:5173")
+     .AllowAnyHeader()
+     .AllowAnyMethod()));
+
+// 2) LOGO DEPOIS de "var app = builder.Build();" (antes do UseMiddleware<ExceptionMiddleware>):
+app.UseCors("front");
